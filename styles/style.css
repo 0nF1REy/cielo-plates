@@ -9,14 +9,17 @@
 
 /* ========= ROOT ========= */
 :root {
-  --bg-color: linear-gradient(180deg,
-      #f9f4e6,
-      #f8f3ea,
-      #f9f4e6,
-      #f8f3ea,
-      #f9f4e6);
+  --bg-color: linear-gradient(
+    180deg,
+    #f9f4e6,
+    #f8f3ea,
+    #f9f4e6,
+    #f8f3ea,
+    #f9f4e6
+  );
   --primary-color: #59340a;
   --secondary-color: #d4c5af;
+  --transition-duration: 0.3s;
 }
 
 /* ============== BODY =============== */
@@ -25,7 +28,8 @@ body {
   color: #333;
   font-family: "Arial", sans-serif;
   background: var(--bg-color);
-  transition: background-image 0.5s cubic-bezier(0.4, 0.4, 0, 1);
+  transition: background-image var(--transition-duration)
+    cubic-bezier(0.4, 0.4, 0, 1);
 }
 
 /* ============== HEADER =============== */
@@ -72,7 +76,7 @@ header .search-container i {
 }
 
 header #searchInput:focus {
-  border-color: #6916a0;
+  border-color: var(--primary-color);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
@@ -84,6 +88,12 @@ header .user-container {
 header .user-container i {
   font-size: 24px;
   cursor: pointer;
+  text-decoration: none;
+  color: #333;
+}
+
+header .user-container i:hover {
+  color: var(--primary-color);
 }
 
 /* ============== NAV =============== */
@@ -112,7 +122,7 @@ nav .menu a {
   padding: 10px 15px;
   position: relative;
   display: inline-block;
-  transition: color 0.3s ease-in-out;
+  transition: color var(--transition-duration) ease-in-out;
 }
 
 nav .menu a::before {
@@ -129,7 +139,8 @@ nav .menu a::before {
   white-space: nowrap;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+  transition: opacity var(--transition-duration) ease-in-out,
+    transform var(--transition-duration) ease-in-out;
 }
 
 nav .menu a::after {
@@ -140,7 +151,8 @@ nav .menu a::after {
   width: 0;
   height: 2px;
   background-color: var(--secondary-color);
-  transition: width 0.3s ease-in-out, left 0.3s ease-in-out;
+  transition: width var(--transition-duration) ease-in-out,
+    left var(--transition-duration) ease-in-out;
 }
 
 nav .menu a:hover {
@@ -156,4 +168,173 @@ nav .menu a:hover::before {
 nav .menu a:hover::after {
   width: 100%;
   left: 0;
+}
+
+/* ============== MAIN =============== */
+main {
+  padding: 20px;
+}
+
+main .grid-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+main .main-carousel {
+  grid-row: 1 / span 2;
+}
+
+main .grid-item {
+  overflow: hidden;
+}
+
+.grid-item.hidden {
+  display: none;
+}
+
+main .grid-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+  transition: transform var(--transition-duration) ease-in-out,
+    opacity var(--transition-duration) ease-in-out;
+}
+
+main .grid-item img:hover {
+  transform: scale(1.03);
+}
+
+main .grid-item p {
+  margin-top: 10px;
+  font-size: 1em;
+  color: #555;
+}
+
+main .carousel-container {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+main .carousel-wrapper {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+main .carousel-wrapper .image-container {
+  flex: 0 0 100%;
+  max-width: 100%;
+}
+
+main .carousel-wrapper img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 0;
+  box-shadow: none;
+  display: block;
+}
+
+main .carousel-controls {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  padding: 0 10px;
+}
+
+main .carousel-controls button {
+  background-color: rgba(0, 0, 0, 0.5);
+  color: white;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 1.2em;
+  border-radius: 5px;
+  transition: background-color var(--transition-duration);
+}
+
+main .carousel-controls button:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+main .secondary-image-1,
+main .secondary-image-2 {
+  position: relative;
+}
+
+main .secondary-image-1 img,
+main .secondary-image-2 img {
+  transition: opacity var(--transition-duration) ease-in-out,
+    transform var(--transition-duration) ease-in-out;
+}
+
+main .image-container {
+  position: relative;
+  display: inline-block;
+}
+
+main .image-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  padding: 10px;
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+main .recipe-name {
+  font-size: 1.2em;
+  margin-bottom: 5px;
+}
+
+main .author-info {
+  display: flex;
+  align-items: center;
+}
+
+main .author-photo {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  margin-right: 10px;
+  object-fit: cover;
+}
+
+main .author-name {
+  font-size: 0.9em;
+}
+
+/* ============== RESPONSIVIDADE =============== */
+@media (max-width: 768px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+  }
+
+  .main-carousel {
+    grid-row: auto;
+  }
+}
+
+/* ============== FONTES =============== */
+@font-face {
+  font-family: "gamelia";
+  src: url("../assets/fonts/gamelia.otf") format("opentype");
 }
