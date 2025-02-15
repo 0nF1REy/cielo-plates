@@ -61,10 +61,10 @@ document.addEventListener("DOMContentLoaded", function () {
       }
 
       if (shouldShow) {
-        gridItem.classList.remove("hidden"); 
+        gridItem.classList.remove("hidden");
         visibleCount++;
       } else {
-        gridItem.classList.add("hidden"); 
+        gridItem.classList.add("hidden");
       }
     });
 
