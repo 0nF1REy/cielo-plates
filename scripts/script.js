@@ -1,11 +1,9 @@
-document.addEventListener("DOMContentLoaded", function () {
-  // =========================================================================
+document.addEventListener("DOMContentLoaded", function() {
+  // -------------------------------------------------------------------------
   //  CAROUSEL
-  // =========================================================================
+  // -------------------------------------------------------------------------
   const carouselWrapper = document.querySelector(".carousel-wrapper");
-  const images = document.querySelectorAll(
-    ".carousel-wrapper .image-container"
-  );
+  const images = document.querySelectorAll(".carousel-wrapper .image-container");
   const prevBtn = document.getElementById("prevBtn");
   const nextBtn = document.getElementById("nextBtn");
 
@@ -29,25 +27,25 @@ document.addEventListener("DOMContentLoaded", function () {
     clearInterval(autoSlideInterval);
   }
 
-  nextBtn.addEventListener("click", function () {
+  nextBtn.addEventListener("click", function() {
     index = (index + 1) % totalImages;
     updateCarousel();
   });
 
-  prevBtn.addEventListener("click", function () {
+  prevBtn.addEventListener("click", function() {
     index = (index - 1 + totalImages) % totalImages;
     updateCarousel();
   });
 
   startAutoSlide();
 
-  // =========================================================================
+  // -------------------------------------------------------------------------
   //  SEARCH
-  // =========================================================================
+  // -------------------------------------------------------------------------
   const searchInput = document.getElementById("searchInput");
   const gridItems = document.querySelectorAll(".grid-item");
 
-  searchInput.addEventListener("input", function () {
+  searchInput.addEventListener("input", function() {
     const searchTerm = searchInput.value.toLowerCase();
     let visibleCount = 0;
 
@@ -78,7 +76,6 @@ document.addEventListener("DOMContentLoaded", function () {
       restartAutoSlide();
     }
 
-    // Reinicia o carrossel
     index = 0;
     totalImages = document.querySelectorAll(".grid-item:not(.hidden)").length;
     updateCarousel();
@@ -90,19 +87,60 @@ document.addEventListener("DOMContentLoaded", function () {
       startAutoSlide();
     }
   }
-});
 
-// =========================================================================
-// SECTION 02 - CATEGORY SCROLL
-// =========================================================================
-const categoryList = document.querySelector(".category-list");
-const scrollLeftBtn = document.getElementById("scrollLeftBtn");
-const scrollRightBtn = document.getElementById("scrollRightBtn");
+  // -------------------------------------------------------------------------
+  // SECTION 02 - CATEGORY SCROLL
+  // -------------------------------------------------------------------------
+  const categoryList = document.querySelector(".category-list");
+  const scrollLeftBtn = document.getElementById("scrollLeftBtn");
+  const scrollRightBtn = document.getElementById("scrollRightBtn");
 
-scrollLeftBtn.addEventListener("click", () => {
-  categoryList.scrollLeft -= 200;
-});
+  scrollLeftBtn.addEventListener("click", () => {
+    categoryList.scrollLeft -= 200;
+  });
 
-scrollRightBtn.addEventListener("click", () => {
-  categoryList.scrollLeft += 200;
+  scrollRightBtn.addEventListener("click", () => {
+    categoryList.scrollLeft += 200;
+  });
+
+  // -------------------------------------------------------------------------
+  //  PAGE RELEASE ANIMATION
+  // -------------------------------------------------------------------------
+  function animateOpacity(element, duration, easing) {
+    let start = null;
+
+    function animation(currentTime) {
+      if (start === null) start = currentTime;
+      const timeElapsed = currentTime - start;
+      const progress = Math.min(timeElapsed / duration, 1);
+      const easedProgress = easing(progress);
+      element.style.opacity = easedProgress;
+
+      if (timeElapsed < duration) {
+        requestAnimationFrame(animation);
+      }
+    }
+    requestAnimationFrame(animation);
+  }
+
+  function cubicBezier(p0, p1, p2, p3) {
+    return function(t) {
+      const u = 1 - t;
+      const tt = t * t;
+      const uu = u * u;
+      const uuu = uu * u;
+      const ttt = tt * t;
+
+      let p = uuu * p0;
+      p += 3 * uu * t * p1;
+      p += 3 * u * tt * p2;
+      p += ttt * p3;
+      return p;
+    };
+  }
+
+  const myCubicBezier = cubicBezier(0.64, 0.57, 0.67, 1.53);
+  const page = document.getElementById("page_release");
+
+  animateOpacity(page, 1000, myCubicBezier);
 });
