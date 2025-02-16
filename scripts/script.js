@@ -91,3 +91,18 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 });
+
+  // =========================================================================
+  // SECTION 02 - CATEGORY SCROLL
+  // =========================================================================
+  const categoryList = document.querySelector(".category-list");
+  const scrollLeftBtn = document.getElementById("scrollLeftBtn");
+  const scrollRightBtn = document.getElementById("scrollRightBtn");
+
+  scrollLeftBtn.addEventListener("click", () => {
+    categoryList.scrollLeft -= 200; 
+  });
+
+  scrollRightBtn.addEventListener("click", () => {
+    categoryList.scrollLeft += 200; 
+  });
