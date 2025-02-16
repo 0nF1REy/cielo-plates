@@ -10,15 +10,15 @@ document.addEventListener("DOMContentLoaded", function () {
   const nextBtn = document.getElementById("nextBtn");
 
   let index = 0;
-  const totalImages = images.length;
+  let totalImages = images.length;
   let autoSlideInterval;
 
   function updateCarousel() {
-    const offset = -index * 100;
-    carouselWrapper.style.transform = `translateX(${offset}%)`;
+    carouselWrapper.style.transform = `translateX(${-index * 100}%)`;
   }
 
   function startAutoSlide() {
+    stopAutoSlide();
     autoSlideInterval = setInterval(() => {
       index = (index + 1) % totalImages;
       updateCarousel();
@@ -29,13 +29,13 @@ document.addEventListener("DOMContentLoaded", function () {
     clearInterval(autoSlideInterval);
   }
 
-  nextBtn.addEventListener("click", function () {
-    index = (index + 1) % totalImages;
+  prevBtn?.addEventListener("click", () => {
+    index = (index - 1 + totalImages) % totalImages;
     updateCarousel();
   });
 
-  prevBtn.addEventListener("click", function () {
-    index = (index - 1 + totalImages) % totalImages;
+  nextBtn?.addEventListener("click", () => {
+    index = (index + 1) % totalImages;
     updateCarousel();
   });
 
@@ -47,129 +47,88 @@ document.addEventListener("DOMContentLoaded", function () {
   const searchInput = document.getElementById("searchInput");
   const gridItems = document.querySelectorAll(".grid-item");
 
-  searchInput.addEventListener("input", function () {
-    const searchTerm = searchInput.value.toLowerCase();
+  searchInput?.addEventListener("input", function () {
+    const searchTerm = searchInput.value.trim().toLowerCase();
     let visibleCount = 0;
 
     gridItems.forEach((gridItem) => {
       const recipeNameElement = gridItem.querySelector(".recipe-name");
-      let shouldShow = false;
+      const recipeName = recipeNameElement?.textContent.toLowerCase() || "";
+      const shouldShow = recipeName.includes(searchTerm);
 
-      if (recipeNameElement) {
-        const recipeName = recipeNameElement.textContent.toLowerCase();
-        shouldShow = recipeName.includes(searchTerm);
-      }
-
-      if (shouldShow) {
-        gridItem.classList.remove("hidden");
-        visibleCount++;
-      } else {
-        gridItem.classList.add("hidden");
-      }
+      gridItem.classList.toggle("hidden", !shouldShow);
+      if (shouldShow) visibleCount++;
     });
 
-    if (visibleCount === 0) {
-      prevBtn.style.display = "none";
-      nextBtn.style.display = "none";
-      stopAutoSlide();
-    } else {
-      prevBtn.style.display = prevBtn.style.display || "block";
-      nextBtn.style.display = nextBtn.style.display || "block";
-      restartAutoSlide();
-    }
+    prevBtn?.style.setProperty("display", visibleCount ? "block" : "none");
+    nextBtn?.style.setProperty("display", visibleCount ? "block" : "none");
 
-    index = 0;
     totalImages = document.querySelectorAll(".grid-item:not(.hidden)").length;
+    index = 0;
     updateCarousel();
+    if (visibleCount) startAutoSlide();
+    else stopAutoSlide();
   });
 
-  function restartAutoSlide() {
-    stopAutoSlide();
-    if (totalImages > 0) {
-      startAutoSlide();
-    }
-  }
-
   // -------------------------------------------------------------------------
-  // SECTION 02 - CATEGORY SCROLL
+  //  SECTION 02 - CATEGORY SCROLL
   // -------------------------------------------------------------------------
-  {
-    const categoryList = document.querySelector(".category-list");
-    const scrollLeftBtn = document.getElementById("scrollLeftBtn");
-    const scrollRightBtn = document.getElementById("scrollRightBtn");
+  const categoryList = document.querySelector(".category-list");
+  const scrollLeftBtn = document.getElementById("scrollLeftBtn");
+  const scrollRightBtn = document.getElementById("scrollRightBtn");
+  const scrollAmount = 200;
 
-    if (!categoryList || !scrollLeftBtn || !scrollRightBtn) {
-      console.error(
-        "Os elementos necessários para habilitar a rolagem horizontal na seção de categorias não foram localizados."
-      );
-      return;
-    }
-
-    const scrollAmount = 200;
-
-    const scrollLeft = () => {
-      categoryList.scrollLeft -= scrollAmount;
-    };
-
-    const scrollRight = () => {
-      categoryList.scrollLeft += scrollAmount;
-    };
-
-    scrollLeftBtn.addEventListener("click", scrollLeft);
-    scrollRightBtn.addEventListener("click", scrollRight);
-  }
+  scrollLeftBtn?.addEventListener(
+    "click",
+    () => (categoryList.scrollLeft -= scrollAmount)
+  );
+  scrollRightBtn?.addEventListener(
+    "click",
+    () => (categoryList.scrollLeft += scrollAmount)
+  );
 
   // -------------------------------------------------------------------------
   //  LAZY LOADING
   // -------------------------------------------------------------------------
-  {
-    const lazyLoadImages = () => {
-      const images = document.querySelectorAll('img:not([loading="lazy"])');
+  const lazyLoadImages = () => {
+    const images = document.querySelectorAll('img:not([loading="lazy"])');
+    images.forEach((img) => {
+      img.dataset.src = img.src;
+      img.src = "";
+      img.classList.add("lazy-load");
+    });
 
-      images.forEach((img) => {
-        img.dataset.src = img.src;
-        img.src = "";
-        img.classList.add("lazy-load");
-      });
+    const lazyImages = document.querySelectorAll("img.lazy-load");
 
-      const lazyImages = document.querySelectorAll("img.lazy-load");
-
-      const loadImage = (image) => {
-        image.onload = () => {
-          image.classList.remove("lazy-load");
-        };
-        image.onerror = () => {
-          console.error("Erro ao carregar imagem:", image);
-        };
-        image.src = image.dataset.src;
-      };
-
-      if ("IntersectionObserver" in window) {
-        const lazyImageObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              const lazyImage = entry.target;
-              loadImage(lazyImage);
-              lazyImageObserver.unobserve(lazyImage);
-            }
-          });
-        });
-
-        lazyImages.forEach((lazyImage) => {
-          lazyImageObserver.observe(lazyImage);
-        });
-      } else {
-        lazyImages.forEach(loadImage);
-      }
+    const loadImage = (image) => {
+      image.onload = () => image.classList.remove("lazy-load");
+      image.onerror = () => console.error("Erro ao carregar imagem:", image);
+      image.src = image.dataset.src;
     };
-  }
+
+    if ("IntersectionObserver" in window) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            loadImage(entry.target);
+            observer.unobserve(entry.target);
+          }
+        });
+      });
+      lazyImages.forEach((img) => observer.observe(img));
+    } else {
+      lazyImages.forEach(loadImage);
+    }
+  };
+
+  lazyLoadImages();
 
   // -------------------------------------------------------------------------
   //  PAGE RELEASE ANIMATION
   // -------------------------------------------------------------------------
   function animateOpacity(element, duration, easing) {
+    element.style.display = "block";
     let start = null;
-
     function animation(currentTime) {
       if (start === null) start = currentTime;
       const timeElapsed = currentTime - start;
@@ -191,7 +150,6 @@ document.addEventListener("DOMContentLoaded", function () {
       const uu = u * u;
       const uuu = uu * u;
       const ttt = tt * t;
-
       let p = uuu * p0;
       p += 3 * uu * t * p1;
       p += 3 * u * tt * p2;
@@ -200,8 +158,12 @@ document.addEventListener("DOMContentLoaded", function () {
     };
   }
 
-  const myCubicBezier = cubicBezier(0.64, 0.57, 0.67, 1.53);
+  const myCubicBezier = cubicBezier(0.33, 0.66, 0.66, 1);
   const page = document.getElementById("page_release");
 
-  animateOpacity(page, 1000, myCubicBezier);
+  if (page) {
+    page.style.opacity = "0";
+    page.style.display = "block";
+    animateOpacity(page, 1200, myCubicBezier);
+  }
 });
