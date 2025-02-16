@@ -1,14 +1,16 @@
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
   // -------------------------------------------------------------------------
   //  CAROUSEL
   // -------------------------------------------------------------------------
   const carouselWrapper = document.querySelector(".carousel-wrapper");
-  const images = document.querySelectorAll(".carousel-wrapper .image-container");
+  const images = document.querySelectorAll(
+    ".carousel-wrapper .image-container"
+  );
   const prevBtn = document.getElementById("prevBtn");
   const nextBtn = document.getElementById("nextBtn");
 
   let index = 0;
-  let totalImages = images.length;
+  const totalImages = images.length;
   let autoSlideInterval;
 
   function updateCarousel() {
@@ -27,12 +29,12 @@ document.addEventListener("DOMContentLoaded", function() {
     clearInterval(autoSlideInterval);
   }
 
-  nextBtn.addEventListener("click", function() {
+  nextBtn.addEventListener("click", function () {
     index = (index + 1) % totalImages;
     updateCarousel();
   });
 
-  prevBtn.addEventListener("click", function() {
+  prevBtn.addEventListener("click", function () {
     index = (index - 1 + totalImages) % totalImages;
     updateCarousel();
   });
@@ -45,7 +47,7 @@ document.addEventListener("DOMContentLoaded", function() {
   const searchInput = document.getElementById("searchInput");
   const gridItems = document.querySelectorAll(".grid-item");
 
-  searchInput.addEventListener("input", function() {
+  searchInput.addEventListener("input", function () {
     const searchTerm = searchInput.value.toLowerCase();
     let visibleCount = 0;
 
@@ -91,17 +93,76 @@ document.addEventListener("DOMContentLoaded", function() {
   // -------------------------------------------------------------------------
   // SECTION 02 - CATEGORY SCROLL
   // -------------------------------------------------------------------------
-  const categoryList = document.querySelector(".category-list");
-  const scrollLeftBtn = document.getElementById("scrollLeftBtn");
-  const scrollRightBtn = document.getElementById("scrollRightBtn");
+  {
+    const categoryList = document.querySelector(".category-list");
+    const scrollLeftBtn = document.getElementById("scrollLeftBtn");
+    const scrollRightBtn = document.getElementById("scrollRightBtn");
 
-  scrollLeftBtn.addEventListener("click", () => {
-    categoryList.scrollLeft -= 200;
-  });
+    if (!categoryList || !scrollLeftBtn || !scrollRightBtn) {
+      console.error(
+        "Os elementos necessários para habilitar a rolagem horizontal na seção de categorias não foram localizados."
+      );
+      return;
+    }
 
-  scrollRightBtn.addEventListener("click", () => {
-    categoryList.scrollLeft += 200;
-  });
+    const scrollAmount = 200;
+
+    const scrollLeft = () => {
+      categoryList.scrollLeft -= scrollAmount;
+    };
+
+    const scrollRight = () => {
+      categoryList.scrollLeft += scrollAmount;
+    };
+
+    scrollLeftBtn.addEventListener("click", scrollLeft);
+    scrollRightBtn.addEventListener("click", scrollRight);
+  }
+
+  // -------------------------------------------------------------------------
+  //  LAZY LOADING
+  // -------------------------------------------------------------------------
+  {
+    const lazyLoadImages = () => {
+      const images = document.querySelectorAll('img:not([loading="lazy"])');
+
+      images.forEach((img) => {
+        img.dataset.src = img.src;
+        img.src = "";
+        img.classList.add("lazy-load");
+      });
+
+      const lazyImages = document.querySelectorAll("img.lazy-load");
+
+      const loadImage = (image) => {
+        image.onload = () => {
+          image.classList.remove("lazy-load");
+        };
+        image.onerror = () => {
+          console.error("Erro ao carregar imagem:", image);
+        };
+        image.src = image.dataset.src;
+      };
+
+      if ("IntersectionObserver" in window) {
+        const lazyImageObserver = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const lazyImage = entry.target;
+              loadImage(lazyImage);
+              lazyImageObserver.unobserve(lazyImage);
+            }
+          });
+        });
+
+        lazyImages.forEach((lazyImage) => {
+          lazyImageObserver.observe(lazyImage);
+        });
+      } else {
+        lazyImages.forEach(loadImage);
+      }
+    };
+  }
 
   // -------------------------------------------------------------------------
   //  PAGE RELEASE ANIMATION
@@ -124,7 +185,7 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 
   function cubicBezier(p0, p1, p2, p3) {
-    return function(t) {
+    return function (t) {
       const u = 1 - t;
       const tt = t * t;
       const uu = u * u;
