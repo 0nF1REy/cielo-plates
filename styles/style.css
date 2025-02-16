@@ -41,6 +41,7 @@ body {
 
 /* ============== HEADER =============== */
 header {
+  font-family: "Shippori Mincho", sans-serif;
   background-color: var(--secondary-color);
   padding: 10px 30px;
 }
@@ -113,6 +114,7 @@ header .user-container i:hover {
 
 /* ============== NAV =============== */
 nav {
+  font-family: "montserrat", sans-serif;
   background-color: var(--primary-color);
   padding: 10px 20px;
 }
@@ -186,6 +188,10 @@ nav .menu a:hover::after {
 }
 
 /* ============== MAIN =============== */
+main #section-01 {
+  font-family: "ledger", sans-serif;
+}
+
 main .sections h1 {
   color: var(--tertiary-color);
   margin-left: 11.5%;
@@ -389,6 +395,7 @@ main .image-overlay .author-info .author-name span:last-child {
 
 /* ============== SECTION 02 =============== */
 #section-02 {
+  font-family: "piazzolla", sans-serif;
   background-color: #f7f6f8;
   padding: 20px;
   border-radius: 8px;
@@ -531,6 +538,10 @@ main .image-overlay .author-info .author-name span:last-child {
 }
 
 /* ============== FOOTER =============== */
+footer {
+  font-family: "forum", sans-serif;
+}
+
 footer.main-footer {
   background-color: var(--primary-color);
   color: white;
@@ -628,7 +639,24 @@ footer .footer-bottom i {
 }
 
 /* ============== FONTES =============== */
+@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho&display=swap");
+
 @font-face {
-  font-family: "gamelia";
-  src: url("../assets/fonts/gamelia.otf") format("opentype");
+  font-family: "montserrat";
+  src: url("../assets/fonts/montserrat-ace-italic.otf") format("opentype");
+}
+
+@font-face {
+  font-family: "ledger";
+  src: url("../assets/fonts/ledger.ttf") format("opentype");
+}
+
+@font-face {
+  font-family: "piazzolla";
+  src: url("../assets/fonts/piazzolla.ttf") format("opentype");
+}
+
+@font-face {
+  font-family: "forum";
+  src: url("../assets/fonts/forum.otf") format("opentype");
 }
