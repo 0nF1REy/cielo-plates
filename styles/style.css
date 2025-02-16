@@ -202,8 +202,7 @@ main .grid-container {
   margin: 20px auto;
   border-radius: 12px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.473);
-  background-image: url(../assets/images/particulas-espaciais.gif);
-  background-color: var(--primary-color);
+  background-color: transparent;
 }
 
 main .main-carousel {
