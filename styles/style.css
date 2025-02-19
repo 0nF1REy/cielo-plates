@@ -668,6 +668,246 @@ footer .footer-bottom i {
   color: #e53935;
 }
 
+/* ============== RECIPE PAGE MAIN =============== */
+.recipe-main {
+  font-family: "Shippori Mincho", sans-serif;
+  max-width: 900px;
+  margin: 20px auto;
+  padding: 30px;
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.recipe-header {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.recipe-category {
+  color: var(--primary-color);
+  font-size: 1.1em;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+  display: block;
+  font-weight: bold;
+}
+
+.recipe-title {
+  font-size: 3em;
+  color: var(--tertiary-color);
+  margin-bottom: 20px;
+}
+
+.recipe-details {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.recipe-image {
+  width: 80%;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  margin-bottom: 20px;
+}
+
+.recipe-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.recipe-info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 15px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  width: 180px;
+}
+
+.recipe-info-item i {
+  font-size: 1.6em;
+  color: var(--primary-color);
+  margin-bottom: 10px;
+}
+
+.recipe-info-item span {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: var(--tertiary-color);
+}
+
+.recipe-info-item p {
+  font-size: 0.9em;
+  color: #777;
+}
+
+.section-title {
+  font-size: 2.4em;
+  color: var(--tertiary-color);
+  margin-bottom: 25px;
+  border-bottom: 3px solid var(--secondary-color);
+  padding-bottom: 12px;
+  text-transform: capitalize;
+  letter-spacing: 0.05em;
+}
+
+.recipe-description {
+  margin-bottom: 40px;
+}
+
+.recipe-description p {
+  line-height: 1.8;
+  color: #666;
+  font-size: 1.1em;
+  text-align: justify;
+}
+
+.recipe-ingredients {
+  margin-bottom: 40px;
+}
+
+.ingredients-list {
+  list-style: none;
+  padding: 0;
+}
+
+.ingredients-list li {
+  font-size: 1.2em;
+  color: #555;
+  padding: 12px 0;
+  border-bottom: 1px dashed #ddd;
+}
+
+.ingredients-list li:last-child {
+  border-bottom: none;
+}
+
+.ingredients-list li span {
+  font-weight: bold;
+  color: var(--primary-color);
+  margin-right: 15px;
+}
+
+.recipe-preparation {
+  margin-bottom: 40px;
+}
+
+.preparation-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.preparation-image {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  margin-bottom: 20px;
+}
+
+.preparation-step p {
+  line-height: 1.8;
+  color: #666;
+  font-size: 1.1em;
+  text-align: justify;
+}
+
+.recipe-tips {
+  margin-bottom: 40px;
+}
+
+.recipe-tips h2 {
+  font-size: 1.8em;
+  color: var(--tertiary-color);
+  margin-top: 25px;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.recipe-tips p {
+  line-height: 1.8;
+  color: #666;
+  font-size: 1.1em;
+  text-align: justify;
+}
+
+.related-recipes {
+  margin-bottom: 50px;
+}
+
+.related-recipes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.related-recipe-item {
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transition: transform var(--transition-duration) ease-in-out;
+}
+
+.related-recipe-item:hover {
+  transform: translateY(-8px);
+}
+
+.related-recipe-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--transition-duration) ease-in-out,
+    opacity var(--transition-duration) ease-in-out;
+}
+
+.related-recipe-title {
+  font-size: 1.4em;
+  color: var(--tertiary-color);
+  margin: 20px 15px;
+}
+
+.related-recipe-description {
+  font-size: 1em;
+  color: #666;
+  margin: 0 15px 20px;
+  line-height: 1.8;
+}
+
+.related-recipe-info {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 18px;
+  background-color: rgba(0, 0, 0, 0.05);
+  font-size: 0.9em;
+  color: #777;
+  font-weight: bold;
+}
+
+.related-recipe-link {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: bold;
+  transition: color var(--transition-duration) ease-in-out;
+}
+
+.related-recipe-link:hover {
+  color: var(--tertiary-color);
+}
+
 /* ============== FONTES =============== */
 @import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho&display=swap");
 
