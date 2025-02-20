@@ -191,3 +191,80 @@ document
       behavior: "smooth",
     });
   });
+
+// =====================================================================
+//  FUNCIONALIDADE: BLOQUEIO DO MENU DE CONTEXTO (CLIQUE: BOTÃO DIREITO)
+// =====================================================================
+document.addEventListener("contextmenu", function (event) {
+  event.preventDefault();
+
+  console.info(
+    "Context menu (botão direito do mouse) desabilitado para proteger o conteúdo."
+  );
+
+  const mensagem = document.createElement("div");
+  mensagem.textContent =
+    "A funcionalidade do botão direito do mouse foi desabilitada nesta página.";
+
+  mensagem.style.cssText = `
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.89);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    z-index: 9999;
+    font-size: 16px;
+    `;
+
+  document.body.appendChild(mensagem);
+
+  setTimeout(() => {
+    document.body.removeChild(mensagem);
+  }, 3000);
+});
+
+// =====================================================================
+//  FUNCIONALIDADE: SALVA POSIÇÃO DE ROLAGEM ANTES DO FECHAMENTO DA PÁG.
+// =====================================================================
+window.addEventListener("beforeunload", function () {
+  try {
+    const scrollPosition = window.scrollY;
+    if (typeof scrollPosition === "number") {
+      localStorage.setItem("scrollPosition", String(scrollPosition));
+    } else {
+      console.warn(
+        "Scroll position is not a number.  Not saving scroll position."
+      );
+    }
+  } catch (error) {
+    console.error("Error saving scroll position to localStorage:", error);
+  }
+});
+
+// =====================================================================
+//  FUNCIONALIDADE: RECUPERAÇÃO DA POSIÇÃO DE ROLAGEM AO CARREGAR A PÁG.
+// =====================================================================
+window.addEventListener("load", function () {
+  try {
+    const savedScrollPosition = localStorage.getItem("scrollPosition");
+
+    if (savedScrollPosition) {
+      const parsedScrollPosition = Number(savedScrollPosition);
+
+      if (!isNaN(parsedScrollPosition)) {
+        window.scrollTo(0, parsedScrollPosition);
+      } else {
+        console.warn(
+          "Invalid scroll position found in localStorage:",
+          savedScrollPosition
+        );
+        localStorage.removeItem("scrollPosition");
+      }
+    }
+  } catch (error) {
+    console.error("Error retrieving scroll position from localStorage:", error);
+  }
+});
