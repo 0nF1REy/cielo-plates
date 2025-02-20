@@ -167,3 +167,27 @@ document.addEventListener("DOMContentLoaded", function () {
     animateOpacity(page, 1200, myCubicBezier);
   }
 });
+
+// =====================================================================
+//  FUNCIONALIDADE: EXIBIÇÃO/OCULTAÇÃO DO BOTÃO "IR PARA O TOPO"
+// =====================================================================
+window.addEventListener("scroll", function () {
+  const scrollTopButton = document.getElementById("scrollTopButton");
+  if (window.scrollY > 200) {
+    scrollTopButton.style.display = "block";
+  } else {
+    scrollTopButton.style.display = "none";
+  }
+});
+
+// =====================================================================
+//  FUNCIONALIDADE: ROLAGEM SUAVE PARA O TOPO DA PÁGINA
+// =====================================================================
+document
+  .getElementById("scrollTopButton")
+  .addEventListener("click", function () {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  });
