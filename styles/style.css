@@ -396,9 +396,9 @@ main .image-overlay .author-info .author-name span:last-child {
 }
 
 main .recipe-info-container {
-  display: flex;                  
-  justify-content: space-between; 
-  align-items: center;          
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 main .image-overlay .author-info {
@@ -407,19 +407,19 @@ main .image-overlay .author-info {
 }
 
 main .view-recipe-btn {
-  background-color: var(--secondary-color); 
-  color: var(--primary-color);             
-  border: none;                        
-  padding: 8px 15px;                    
-  border-radius: 4px;                     
-  cursor: pointer;                        
-  text-decoration: none;            
-  transition: background-color var(--transition-duration) ease-in-out; 
-  font-size: 0.9em;                      
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+  border: none;
+  padding: 8px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color var(--transition-duration) ease-in-out;
+  font-size: 0.9em;
 }
 
 main .view-recipe-btn:hover {
-  background-color: var(--primary-color);          
+  background-color: var(--primary-color);
   color: var(--secondary-color);
 }
 
@@ -902,6 +902,7 @@ footer .footer-bottom i {
   text-decoration: none;
   font-weight: bold;
   transition: color var(--transition-duration) ease-in-out;
+  text-transform: capitalize;
 }
 
 .related-recipe-link:hover {
