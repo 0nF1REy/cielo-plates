@@ -668,6 +668,34 @@ footer .footer-bottom i {
   color: #e53935;
 }
 
+/* ========= BOTÃO PARA O TOPO ========= */
+#scrollTopButton {
+  display: none;
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background-color: var(--secondary-color);
+  color: var(--primary-color);
+  border: none;
+  border-radius: 50%;
+  padding: 12px;
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity 0.3s, background-color 0.3s;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+}
+
+#scrollTopButton:hover {
+  opacity: 1;
+  background-color: var(--primary-color);
+  color: var(--secondary-color);
+}
+
+#scrollTopButton i {
+  font-size: 2.5rem;
+}
+
 /* ============== RECIPE PAGE MAIN =============== */
 .recipe-main {
   font-family: "Shippori Mincho", sans-serif;
@@ -820,6 +848,11 @@ footer .footer-bottom i {
   color: #666;
   font-size: 1.1em;
   text-align: justify;
+}
+
+.preparation-step b {
+  color: var(--primary-color);
+  background-color: var(--secondary-color);
 }
 
 .recipe-tips {
