@@ -1,20 +1,36 @@
 import '../style.css'
 // import typescriptLogo from './typescript.svg'
 // import viteLogo from '/vite.svg'
+
+// BOOTSTRAP !!!
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.min.js';
 import 'bootstrap-icons/font/bootstrap-icons.min.css';
+
+// FONTAWESOME !!!
 import '../assets/icons/fontawesome/css/all.min.css';
+
+// OUTROS !!!
 import cieloLogo02 from '../assets/images/cielo-plates-logotipo-02.png';
 import cieloLogo01 from '../assets/images/cielo-plates-logotipo-01.png';
 import spaghetti from '../assets/images/spaghetti-all-amatriciana.jpg';
-import gnocchi from '../assets/images/gnocchi-sorrentina.jpg';
-import brownies from '../assets/images/brownies.jpg';
-import tiramisu from '../assets/images/tiramisu.jpg';
-import tortaLimone from '../assets/images/torta-soffice-al-limone.jpg';
-import salmone from '../assets/images/filetto-di-salmone-in-padella.jpg';
-import alanRyan from '../assets/images/alan-ryan.jpg';
 
+// IMAGENS - ETAPAS !!!
+import etapas_01_02_03 from '../assets/images/etapas-01-02-03-spaghetti-all-amatriciana.avif';
+import etapas_04_05_06 from '../assets/images/etapas-04-05-06-spaghetti-all-amatriciana.avif';
+import etapas_07_08_09 from '../assets/images/etapas-07-08-09-spaghetti-all-amatriciana.avif';
+import etapas_10_11_12 from '../assets/images/etapas-10-11-12-spaghetti-all-amatriciana.avif';
+import etapas_13_14_15 from '../assets/images/etapas-13-14-15-spaghetti-all-amatriciana.avif';
+
+// IMAGENS - RECEITAS RELACIONADAS !!!
+import espaguete_carbonara from '../assets/images/espaguete-carbonara.webp';
+import massa_scarpariello from '../assets/images/massa-allo-scarpariello.avif';
+import carbonara_cremosa from '../assets/images/carbonara-alla-romana-cremosa.avif';
+import risoto_amatriciana from '../assets/images/risoto-all-amatriciana.webp';
+
+// =====================================================================
+// =========================== CONTEÚDO ================================
+// =====================================================================
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <div>
     <!-- ===== CONTEÚDO ===== -->
@@ -94,7 +110,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
           <h1 class="recipe-title">Spaghetti all' Amatriciana</h1>
           <div class="recipe-details">
             <img
-              src="./assets/images/spaghetti-all-amatriciana.jpg"
+              src="${spaghetti}"
               alt="Spaghetti all' Amatriciana"
               class="recipe-image"
             />
@@ -177,7 +193,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
           <h2 class="section-title">Preparo</h2>
           <div class="preparation-step">
             <img
-              src="./assets/images/etapas-01-02-03-spaghetti-all-amatriciana.avif"
+              src="${etapas_01_02_03}"
               alt="Etapas 1,2 e 3"
               class="preparation-image"
             />
@@ -194,7 +210,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
           </div>
           <div class="preparation-step">
             <img
-              src="./assets/images/etapas-04-05-06-spaghetti-all-amatriciana.avif"
+              src="${etapas_04_05_06}"
               alt="Etapas 4,5 e 6"
               class="preparation-image"
             />
@@ -207,7 +223,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
           </div>
           <div class="preparation-step">
             <img
-              src="./assets/images/etapas-07-08-09-spaghetti-all-amatriciana.avif"
+              src="${etapas_07_08_09}"
               alt="Etapas 7,8 e 9"
               class="preparation-image"
             />
@@ -221,7 +237,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
           </div>
           <div class="preparation-step">
             <img
-              src="./assets/images/etapas-10-11-12-spaghetti-all-amatriciana.avif"
+              src="${etapas_10_11_12}"
               alt="Etapas 10,11 e 12"
               class="preparation-image"
             />
@@ -233,7 +249,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
           </div>
           <div class="preparation-step">
             <img
-              src="./assets/images/etapas-13-14-15-spaghetti-all-amatriciana.avif"
+              src="${etapas_13_14_15}"
               alt="Etapas 13,14 e 15"
               class="preparation-image"
             />
@@ -273,8 +289,8 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
           <div class="related-recipes-grid">
             <div class="related-recipe-item">
               <img
-                src="./assets/images/espaguete-carbonara.webp"
-                alt="Espaguete à Carbonara"
+                src="${espaguete_carbonara}"
+                alt="Espaguete Carbonara"
                 class="related-recipe-image"
               />
               <h3 class="related-recipe-title">Espaguete à Carbonara</h3>
@@ -291,8 +307,8 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
             </div>
             <div class="related-recipe-item">
               <img
-                src="./assets/images/massa-allo-scarpariello.avif"
-                alt="Espaguete à Carbonara"
+                src="${massa_scarpariello}"
+                alt="Massa Allo Scarpariello"
                 class="related-recipe-image"
               />
               <h3 class="related-recipe-title">Massa allo scarpariello</h3>
@@ -310,8 +326,8 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
             </div>
             <div class="related-recipe-item">
               <img
-                src="./assets/images/carbonara-alla-romana-cremosa.avif"
-                alt="Espaguete à Carbonara"
+                src="${carbonara_cremosa}"
+                alt="Carbonara Alla Romana Cremosa"
                 class="related-recipe-image"
               />
               <h3 class="related-recipe-title">
@@ -331,8 +347,8 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
             </div>
             <div class="related-recipe-item">
               <img
-                src="./assets/images/risoto-all-amatriciana.webp"
-                alt="Espaguete à Carbonara"
+                src="${risoto_amatriciana}"
+                alt="Risoto All Amatriciana"
                 class="related-recipe-image"
               />
               <h3 class="related-recipe-title">Risoto all' amatriciana</h3>
@@ -402,97 +418,15 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   </div>
 `
 
-// -------------------------------------------------------------------------
-//  CAROUSEL
-// -------------------------------------------------------------------------
-const carouselWrapper = document.querySelector<HTMLElement>(".carousel-wrapper");
-const images = document.querySelectorAll<HTMLElement>(
-    ".carousel-wrapper .image-container"
-);
-const prevBtn = document.getElementById("prevBtn");
-const nextBtn = document.getElementById("nextBtn");
+// =====================================================================
+// =========================== SCRIPT ==================================
+// =====================================================================
 
-let index: number = 0;
-let totalImages: number = images.length;
-let autoSlideInterval: any;
+// !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
-function updateCarousel() {
-    carouselWrapper!.style.transform = `translateX(${-index * 100}%)`;
-}
-
-function startAutoSlide() {
-    stopAutoSlide();
-    autoSlideInterval = setInterval(() => {
-        index = (index + 1) % totalImages;
-        updateCarousel();
-    }, 5000);
-}
-
-function stopAutoSlide() {
-    clearInterval(autoSlideInterval);
-}
-
-prevBtn?.addEventListener("click", () => {
-    index = (index - 1 + totalImages) % totalImages;
-    updateCarousel();
-});
-
-nextBtn?.addEventListener("click", () => {
-    index = (index + 1) % totalImages;
-    updateCarousel();
-});
-
-startAutoSlide();
-
-// -------------------------------------------------------------------------
-//  SEARCH
-// -------------------------------------------------------------------------
-const searchInput = document.getElementById("searchInput") as HTMLInputElement;
-const gridItems = document.querySelectorAll(".grid-item");
-
-searchInput?.addEventListener("input", function () {
-    const searchTerm = searchInput.value.trim().toLowerCase();
-    let visibleCount: number = 0;
-
-    gridItems.forEach((gridItem) => {
-        const recipeNameElement = gridItem.querySelector(".recipe-name");
-        const recipeName = recipeNameElement?.textContent?.toLowerCase() || "";
-        const shouldShow = recipeName.includes(searchTerm);
-
-        gridItem.classList.toggle("hidden", !shouldShow);
-        if (shouldShow) visibleCount++;
-    });
-
-    prevBtn?.style.setProperty("display", visibleCount ? "block" : "none");
-    nextBtn?.style.setProperty("display", visibleCount ? "block" : "none");
-
-    totalImages = document.querySelectorAll(".grid-item:not(.hidden)").length;
-    index = 0;
-    updateCarousel();
-    if (visibleCount) startAutoSlide();
-    else stopAutoSlide();
-});
-
-// -------------------------------------------------------------------------
-//  SECTION 02 - CATEGORY SCROLL
-// -------------------------------------------------------------------------
-const categoryList = document.querySelector<HTMLElement>(".category-list");
-const scrollLeftBtn = document.getElementById("scrollLeftBtn");
-const scrollRightBtn = document.getElementById("scrollRightBtn");
-const scrollAmount = 200;
-
-scrollLeftBtn?.addEventListener(
-    "click",
-    () => (categoryList!.scrollLeft -= scrollAmount)
-);
-scrollRightBtn?.addEventListener(
-    "click",
-    () => (categoryList!.scrollLeft += scrollAmount)
-);
-
-// -------------------------------------------------------------------------
+// ---------------------------------------------------------------------
 //  LAZY LOADING
-// -------------------------------------------------------------------------
+// ---------------------------------------------------------------------
 const lazyLoadImages = () => {
     const images = document.querySelectorAll<HTMLImageElement>('img:not([loading="lazy"])');
     images.forEach((img) => {
