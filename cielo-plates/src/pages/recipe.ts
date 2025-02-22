@@ -464,44 +464,46 @@ lazyLoadImages();
 //  PAGE RELEASE ANIMATION
 // -------------------------------------------------------------------------
 function animateOpacity(element: HTMLElement, duration: number, easing: (t: number) => number) {
-    element.style.display = "block";
-    let start: number | null = null;
-    function animation(currentTime: number) {
-        if (start === null) start = currentTime;
-        const timeElapsed = currentTime - start;
-        const progress = Math.min(timeElapsed / duration, 1);
-        const easedProgress = easing(progress);
-        element.style.opacity = easedProgress.toString();
+  element.style.display = "block";
+  let start: number | null = null;
 
-        if (timeElapsed < duration) {
-            requestAnimationFrame(animation);
-        }
-    }
-    requestAnimationFrame(animation);
+  function animation(currentTime: number) {
+      if (start === null) start = currentTime;
+      const timeElapsed = currentTime - start;
+      const progress = Math.min(timeElapsed / duration, 1);
+      const easedProgress = easing(progress);
+      element.style.opacity = easedProgress.toString();
+
+      if (timeElapsed < duration) {
+          requestAnimationFrame(animation);
+      }
+  }
+  requestAnimationFrame(animation);
 }
 
 function cubicBezier(p0: number, p1: number, p2: number, p3: number) {
-    return function (t: number) {
-        const u = 1 - t;
-        const tt = t * t;
-        const uu = u * u;
-        const uuu = uu * u;
-        const ttt = tt * t;
-        let p = uuu * p0;
-        p += 3 * uu * t * p1;
-        p += 3 * u * tt * p2;
-        p += ttt * p3;
-        return p;
-    };
+  return function (t: number) {
+      const u = 1 - t;
+      const tt = t * t;
+      const uu = u * u;
+      const uuu = uu * u;
+      const ttt = tt * t;
+      let p = uuu * p0;
+      p += 3 * uu * t * p1;
+      p += 3 * u * tt * p2;
+      p += ttt * p3;
+      return p;
+  };
 }
 
 const myCubicBezier = cubicBezier(0.33, 0.66, 0.66, 1);
-const page = document.getElementById("page_release");
+
+const page = document.getElementById("app");
 
 if (page) {
-    page.style.opacity = "0";
-    page.style.display = "block";
-    animateOpacity(page as HTMLElement, 1200, myCubicBezier);
+  page.style.opacity = "0";
+  page.style.display = "block";
+  animateOpacity(page as HTMLElement, 1200, myCubicBezier);
 }
 
 // =====================================================================
@@ -604,8 +606,3 @@ window.addEventListener("load", function () {
         console.error("Error retrieving scroll position from localStorage:", error);
     }
 });
-
-const appElement = document.getElementById('app');
-if (appElement) {
-    appElement.style.display = 'block';
-}

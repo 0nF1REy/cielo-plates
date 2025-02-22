@@ -1,21 +1,21 @@
-import './style.css'
+import "./style.css";
 // import typescriptLogo from './typescript.svg'
 // import viteLogo from '/vite.svg'
-import 'bootstrap/dist/css/bootstrap.min.css';
-import 'bootstrap/dist/js/bootstrap.min.js';
-import 'bootstrap-icons/font/bootstrap-icons.min.css';
-import './assets/icons/fontawesome/css/all.min.css';
-import cieloLogo02 from './assets/images/cielo-plates-logotipo-02.png';
-import cieloLogo01 from './assets/images/cielo-plates-logotipo-01.png';
-import spaghetti from './assets/images/spaghetti-all-amatriciana.jpg';
-import gnocchi from './assets/images/gnocchi-sorrentina.jpg';
-import brownies from './assets/images/brownies.jpg';
-import tiramisu from './assets/images/tiramisu.jpg';
-import tortaLimone from './assets/images/torta-soffice-al-limone.jpg';
-import salmone from './assets/images/filetto-di-salmone-in-padella.jpg';
-import alanRyan from './assets/images/alan-ryan.jpg';
+import "bootstrap/dist/css/bootstrap.min.css";
+import "bootstrap/dist/js/bootstrap.min.js";
+import "bootstrap-icons/font/bootstrap-icons.min.css";
+import "./assets/icons/fontawesome/css/all.min.css";
+import cieloLogo02 from "./assets/images/cielo-plates-logotipo-02.png";
+import cieloLogo01 from "./assets/images/cielo-plates-logotipo-01.png";
+import spaghetti from "./assets/images/spaghetti-all-amatriciana.jpg";
+import gnocchi from "./assets/images/gnocchi-sorrentina.jpg";
+import brownies from "./assets/images/brownies.jpg";
+import tiramisu from "./assets/images/tiramisu.jpg";
+import tortaLimone from "./assets/images/torta-soffice-al-limone.jpg";
+import salmone from "./assets/images/filetto-di-salmone-in-padella.jpg";
+import alanRyan from "./assets/images/alan-ryan.jpg";
 
-document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
+document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
   <div>
    <!-- ===== CONTEÚDO ===== -->
 
@@ -365,14 +365,15 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       </div>
     </footer>
   </div>
-`
+`;
 
 // -------------------------------------------------------------------------
 //  CAROUSEL
 // -------------------------------------------------------------------------
-const carouselWrapper = document.querySelector<HTMLElement>(".carousel-wrapper");
+const carouselWrapper =
+  document.querySelector<HTMLElement>(".carousel-wrapper");
 const images = document.querySelectorAll<HTMLElement>(
-    ".carousel-wrapper .image-container"
+  ".carousel-wrapper .image-container"
 );
 const prevBtn = document.getElementById("prevBtn");
 const nextBtn = document.getElementById("nextBtn");
@@ -382,29 +383,29 @@ let totalImages: number = images.length;
 let autoSlideInterval: any;
 
 function updateCarousel() {
-    carouselWrapper!.style.transform = `translateX(${-index * 100}%)`;
+  carouselWrapper!.style.transform = `translateX(${-index * 100}%)`;
 }
 
 function startAutoSlide() {
-    stopAutoSlide();
-    autoSlideInterval = setInterval(() => {
-        index = (index + 1) % totalImages;
-        updateCarousel();
-    }, 5000);
+  stopAutoSlide();
+  autoSlideInterval = setInterval(() => {
+    index = (index + 1) % totalImages;
+    updateCarousel();
+  }, 5000);
 }
 
 function stopAutoSlide() {
-    clearInterval(autoSlideInterval);
+  clearInterval(autoSlideInterval);
 }
 
 prevBtn?.addEventListener("click", () => {
-    index = (index - 1 + totalImages) % totalImages;
-    updateCarousel();
+  index = (index - 1 + totalImages) % totalImages;
+  updateCarousel();
 });
 
 nextBtn?.addEventListener("click", () => {
-    index = (index + 1) % totalImages;
-    updateCarousel();
+  index = (index + 1) % totalImages;
+  updateCarousel();
 });
 
 startAutoSlide();
@@ -416,26 +417,26 @@ const searchInput = document.getElementById("searchInput") as HTMLInputElement;
 const gridItems = document.querySelectorAll(".grid-item");
 
 searchInput?.addEventListener("input", function () {
-    const searchTerm = searchInput.value.trim().toLowerCase();
-    let visibleCount: number = 0;
+  const searchTerm = searchInput.value.trim().toLowerCase();
+  let visibleCount: number = 0;
 
-    gridItems.forEach((gridItem) => {
-        const recipeNameElement = gridItem.querySelector(".recipe-name");
-        const recipeName = recipeNameElement?.textContent?.toLowerCase() || "";
-        const shouldShow = recipeName.includes(searchTerm);
+  gridItems.forEach((gridItem) => {
+    const recipeNameElement = gridItem.querySelector(".recipe-name");
+    const recipeName = recipeNameElement?.textContent?.toLowerCase() || "";
+    const shouldShow = recipeName.includes(searchTerm);
 
-        gridItem.classList.toggle("hidden", !shouldShow);
-        if (shouldShow) visibleCount++;
-    });
+    gridItem.classList.toggle("hidden", !shouldShow);
+    if (shouldShow) visibleCount++;
+  });
 
-    prevBtn?.style.setProperty("display", visibleCount ? "block" : "none");
-    nextBtn?.style.setProperty("display", visibleCount ? "block" : "none");
+  prevBtn?.style.setProperty("display", visibleCount ? "block" : "none");
+  nextBtn?.style.setProperty("display", visibleCount ? "block" : "none");
 
-    totalImages = document.querySelectorAll(".grid-item:not(.hidden)").length;
-    index = 0;
-    updateCarousel();
-    if (visibleCount) startAutoSlide();
-    else stopAutoSlide();
+  totalImages = document.querySelectorAll(".grid-item:not(.hidden)").length;
+  index = 0;
+  updateCarousel();
+  if (visibleCount) startAutoSlide();
+  else stopAutoSlide();
 });
 
 // -------------------------------------------------------------------------
@@ -447,46 +448,49 @@ const scrollRightBtn = document.getElementById("scrollRightBtn");
 const scrollAmount = 200;
 
 scrollLeftBtn?.addEventListener(
-    "click",
-    () => (categoryList!.scrollLeft -= scrollAmount)
+  "click",
+  () => (categoryList!.scrollLeft -= scrollAmount)
 );
 scrollRightBtn?.addEventListener(
-    "click",
-    () => (categoryList!.scrollLeft += scrollAmount)
+  "click",
+  () => (categoryList!.scrollLeft += scrollAmount)
 );
 
 // -------------------------------------------------------------------------
 //  LAZY LOADING
 // -------------------------------------------------------------------------
 const lazyLoadImages = () => {
-    const images = document.querySelectorAll<HTMLImageElement>('img:not([loading="lazy"])');
-    images.forEach((img) => {
-        img.dataset.src = img.src;
-        img.src = "";
-        img.classList.add("lazy-load");
+  const images = document.querySelectorAll<HTMLImageElement>(
+    'img:not([loading="lazy"])'
+  );
+  images.forEach((img) => {
+    img.dataset.src = img.src;
+    img.src = "";
+    img.classList.add("lazy-load");
+  });
+
+  const lazyImages =
+    document.querySelectorAll<HTMLImageElement>("img.lazy-load");
+
+  const loadImage = (image: HTMLImageElement) => {
+    image.onload = () => image.classList.remove("lazy-load");
+    image.onerror = () => console.error("Erro ao carregar imagem:", image);
+    image.src = image.dataset.src!;
+  };
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          loadImage(entry.target as HTMLImageElement);
+          observer.unobserve(entry.target);
+        }
+      });
     });
-
-    const lazyImages = document.querySelectorAll<HTMLImageElement>("img.lazy-load");
-
-    const loadImage = (image: HTMLImageElement) => {
-        image.onload = () => image.classList.remove("lazy-load");
-        image.onerror = () => console.error("Erro ao carregar imagem:", image);
-        image.src = image.dataset.src!;
-    };
-
-    if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    loadImage(entry.target as HTMLImageElement);
-                    observer.unobserve(entry.target);
-                }
-            });
-        });
-        lazyImages.forEach((img) => observer.observe(img));
-    } else {
-        lazyImages.forEach(loadImage);
-    }
+    lazyImages.forEach((img) => observer.observe(img));
+  } else {
+    lazyImages.forEach(loadImage);
+  }
 };
 
 lazyLoadImages();
@@ -494,86 +498,94 @@ lazyLoadImages();
 // -------------------------------------------------------------------------
 //  PAGE RELEASE ANIMATION
 // -------------------------------------------------------------------------
-function animateOpacity(element: HTMLElement, duration: number, easing: (t: number) => number) {
-    element.style.display = "block";
-    let start: number | null = null;
-    function animation(currentTime: number) {
-        if (start === null) start = currentTime;
-        const timeElapsed = currentTime - start;
-        const progress = Math.min(timeElapsed / duration, 1);
-        const easedProgress = easing(progress);
-        element.style.opacity = easedProgress.toString();
+function animateOpacity(
+  element: HTMLElement,
+  duration: number,
+  easing: (t: number) => number
+) {
+  element.style.display = "block";
+  let start: number | null = null;
 
-        if (timeElapsed < duration) {
-            requestAnimationFrame(animation);
-        }
+  function animation(currentTime: number) {
+    if (start === null) start = currentTime;
+    const timeElapsed = currentTime - start;
+    const progress = Math.min(timeElapsed / duration, 1);
+    const easedProgress = easing(progress);
+    element.style.opacity = easedProgress.toString();
+
+    if (timeElapsed < duration) {
+      requestAnimationFrame(animation);
     }
-    requestAnimationFrame(animation);
+  }
+  requestAnimationFrame(animation);
 }
 
 function cubicBezier(p0: number, p1: number, p2: number, p3: number) {
-    return function (t: number) {
-        const u = 1 - t;
-        const tt = t * t;
-        const uu = u * u;
-        const uuu = uu * u;
-        const ttt = tt * t;
-        let p = uuu * p0;
-        p += 3 * uu * t * p1;
-        p += 3 * u * tt * p2;
-        p += ttt * p3;
-        return p;
-    };
+  return function (t: number) {
+    const u = 1 - t;
+    const tt = t * t;
+    const uu = u * u;
+    const uuu = uu * u;
+    const ttt = tt * t;
+    let p = uuu * p0;
+    p += 3 * uu * t * p1;
+    p += 3 * u * tt * p2;
+    p += ttt * p3;
+    return p;
+  };
 }
 
 const myCubicBezier = cubicBezier(0.33, 0.66, 0.66, 1);
-const page = document.getElementById("page_release");
+
+const page = document.getElementById("app");
 
 if (page) {
-    page.style.opacity = "0";
-    page.style.display = "block";
-    animateOpacity(page as HTMLElement, 1200, myCubicBezier);
+  page.style.opacity = "0";
+  page.style.display = "block";
+  animateOpacity(page as HTMLElement, 1200, myCubicBezier);
 }
 
 // =====================================================================
 //  FUNCIONALIDADE: EXIBIÇÃO/OCULTAÇÃO DO BOTÃO "IR PARA O TOPO"
 // =====================================================================
 window.addEventListener("scroll", function () {
-    const scrollTopButton = document.getElementById("scrollTopButton") as HTMLButtonElement;
-    if (window.scrollY > 200) {
-        scrollTopButton.style.display = "block";
-    } else {
-        scrollTopButton.style.display = "none";
-    }
+  const scrollTopButton = document.getElementById(
+    "scrollTopButton"
+  ) as HTMLButtonElement;
+  if (window.scrollY > 200) {
+    scrollTopButton.style.display = "block";
+  } else {
+    scrollTopButton.style.display = "none";
+  }
 });
 
 // =====================================================================
 //  FUNCIONALIDADE: ROLAGEM SUAVE PARA O TOPO DA PÁGINA
 // =====================================================================
 document
-    .getElementById("scrollTopButton")!
-    .addEventListener("click", function () {
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth",
-        });
+  .getElementById("scrollTopButton")!
+  .addEventListener("click", function () {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
     });
+  });
 
 // =====================================================================
 //  FUNCIONALIDADE: BLOQUEIO DO MENU DE CONTEXTO (CLIQUE: BOTÃO DIREITO)
 // =====================================================================
 document.addEventListener("contextmenu", function (event) {
-    event.preventDefault();
+  event.preventDefault();
 
-    console.info(
-        "Context menu (botão direito do mouse) desabilitado para proteger o conteúdo."
-    );
+  console.info(
+    "Context menu (botão direito do mouse) desabilitado para proteger o conteúdo."
+  );
 
-    const mensagem = document.createElement("div");
-    mensagem.textContent =
-        "A funcionalidade do botão direito do mouse foi desabilitada nesta página.";
+  const mensagem = document.createElement("div");
+  mensagem.textContent =
+    "A funcionalidade do botão direito do mouse foi desabilitada nesta página.";
 
-    mensagem.style.cssText = `
+  mensagem.style.cssText = `
     position: fixed;
     top: 50%;
     left: 50%;
@@ -586,57 +598,53 @@ document.addEventListener("contextmenu", function (event) {
     font-size: 16px;
     `;
 
-    document.body.appendChild(mensagem);
+  document.body.appendChild(mensagem);
 
-    setTimeout(() => {
-        document.body.removeChild(mensagem);
-    }, 3000);
+  setTimeout(() => {
+    document.body.removeChild(mensagem);
+  }, 3000);
 });
 
 // =====================================================================
 //  FUNCIONALIDADE: SALVA POSIÇÃO DE ROLAGEM ANTES DO FECHAMENTO DA PÁG.
 // =====================================================================
 window.addEventListener("beforeunload", function () {
-    try {
-        const scrollPosition = window.scrollY;
-        if (typeof scrollPosition === "number") {
-            localStorage.setItem("scrollPosition", String(scrollPosition));
-        } else {
-            console.warn(
-                "Scroll position is not a number.  Not saving scroll position."
-            );
-        }
-    } catch (error) {
-        console.error("Error saving scroll position to localStorage:", error);
+  try {
+    const scrollPosition = window.scrollY;
+    if (typeof scrollPosition === "number") {
+      localStorage.setItem("scrollPosition", String(scrollPosition));
+    } else {
+      console.warn(
+        "Scroll position is not a number.  Not saving scroll position."
+      );
     }
+  } catch (error) {
+    console.error("Error saving scroll position to localStorage:", error);
+  }
 });
 
 // =====================================================================
 //  FUNCIONALIDADE: RECUPERAÇÃO DA POSIÇÃO DE ROLAGEM AO CARREGAR A PÁG.
 // =====================================================================
 window.addEventListener("load", function () {
-    try {
-        const savedScrollPosition = localStorage.getItem("scrollPosition");
+  try {
+    const savedScrollPosition = localStorage.getItem("scrollPosition");
 
-        if (savedScrollPosition) {
-            const parsedScrollPosition = Number(savedScrollPosition);
+    if (savedScrollPosition) {
+      const parsedScrollPosition = Number(savedScrollPosition);
 
-            if (!isNaN(parsedScrollPosition)) {
-                window.scrollTo(0, parsedScrollPosition);
-            } else {
-                console.warn(
-                    "Invalid scroll position found in localStorage:",
-                    savedScrollPosition
-                );
-                localStorage.removeItem("scrollPosition");
-            }
-        }
-    } catch (error) {
-        console.error("Error retrieving scroll position from localStorage:", error);
+      if (!isNaN(parsedScrollPosition)) {
+        window.scrollTo(0, parsedScrollPosition);
+      } else {
+        console.warn(
+          "Invalid scroll position found in localStorage:",
+          savedScrollPosition
+        );
+        localStorage.removeItem("scrollPosition");
+      }
     }
+  } catch (error) {
+    console.error("Error retrieving scroll position from localStorage:", error);
+  }
 });
 
-const appElement = document.getElementById('app');
-if (appElement) {
-    appElement.style.display = 'block';
-}

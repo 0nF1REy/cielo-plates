@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Shippori+Mincho&display=swap");
+@import url('https://fonts.googleapis.com/css2?family=Shippori+Mincho&display=swap');
 
 /* ========= RESET UNIVERSAL ========= */
 *,
@@ -24,13 +24,6 @@
   --tertiary-color: #0c2c3a;
   --transition-duration: 0.3s;
   --cubic-bezier: cubic-bezier(0.64, 0.57, 0.67, 1.53);
-}
-
-/* ============== HTML =============== */
-html {
-  opacity: 0;
-  display: none;
-  transition: opacity 1s ease-out;
 }
 
 /* ============== BODY =============== */
@@ -300,8 +293,8 @@ main .carousel-controls button:hover {
 
 main .other-recipes {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 18px;
   margin: 15px;
 }
 
@@ -350,7 +343,6 @@ main .image-overlay {
 
 main .carousel-wrapper .recipe-name {
   font-size: 2em;
-  margin-bottom: 10px;
 }
 
 main .other-recipes .recipe-name {
@@ -362,6 +354,10 @@ main .author-info {
   align-items: center;
 }
 
+main .other-recipes .image-overlay .author-info .author-name {
+  font-size: 1.1em;
+}
+
 main .image-overlay .author-info .author-photo {
   height: 7%;
   width: 7%;
@@ -371,11 +367,12 @@ main .image-overlay .author-info .author-photo {
 }
 
 main .other-recipes .image-overlay .author-info .author-photo {
-  height: 40px;
-  width: 40px;
+  height: 48px;
+  width: 45px;
   border-radius: 50%;
   margin-right: 10px;
   object-fit: cover;
+  display: flex;
 }
 
 main .image-overlay .author-info .author-name {
@@ -383,9 +380,6 @@ main .image-overlay .author-info .author-name {
   color: var(--secondary-color);
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  flex-wrap: wrap;
 }
 
 main .image-overlay .author-info .author-name span {
